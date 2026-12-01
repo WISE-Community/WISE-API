@@ -23,13 +23,13 @@ import redis.clients.jedis.JedisPoolConfig;
 @EnableRedisIndexedHttpSession
 public class RedisConfig {
 
-  @Value("${spring.redis.host}")
+  @Value("${spring.data.redis.host}")
   private String redisHostName;
 
-  @Value("${spring.redis.port}")
+  @Value("${spring.data.redis.port}")
   private int redisPort;
 
-  @Value("${spring.redis.password:#{null}}")
+  @Value("${spring.data.redis.password:#{null}}")
   private String redisPassword;
 
   @Value("${spring.redis.pool.max.total}")
