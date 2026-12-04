@@ -88,6 +88,7 @@ public class AclServiceImplTest {
 
   @AfterEach
   public void tearDown() {
+    SecurityContextHolder.clearContext();
     groupAclService = null;
     mutableAclService = null;
     authority = null;

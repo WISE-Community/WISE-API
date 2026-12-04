@@ -55,7 +55,7 @@ import org.springframework.security.web.authentication.logout.LogoutHandler;
 import org.springframework.security.web.authentication.logout.SecurityContextLogoutHandler;
 import org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter;
 import org.springframework.security.web.session.HttpSessionEventPublisher;
-import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
+import org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher;
 import org.springframework.session.Session;
 import org.wise.portal.presentation.web.filters.LoginRedirectUrlParameterFilter;
 import org.wise.portal.presentation.web.filters.MicrosoftAuthenticationFailureHandler;
@@ -182,7 +182,7 @@ public class WebSecurityConfig {
             .successHandler(oauth2AuthenticationSuccessHandler())
             .failureHandler(oauth2AuthenticationFailureHandler()))
         .logout(logout -> logout.addLogoutHandler(wiseLogoutHandler())
-            .logoutRequestMatcher(new AntPathRequestMatcher("/api/logout"))
+            .logoutRequestMatcher(PathPatternRequestMatcher.withDefaults().matcher("/api/logout"))
             .logoutSuccessHandler((request, response, authentication) -> response
                 .setStatus(HttpServletResponse.SC_OK)))
         .headers(headers -> headers.frameOptions(frame -> frame.sameOrigin()));

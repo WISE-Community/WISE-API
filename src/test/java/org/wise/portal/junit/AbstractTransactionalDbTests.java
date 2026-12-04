@@ -111,8 +111,8 @@ public abstract class AbstractTransactionalDbTests
   static void redisProperties(DynamicPropertyRegistry registry) {
     String redisHost = redisContainer.getHost();
     Integer redisPort = redisContainer.getFirstMappedPort();
-    registry.add("spring.redis.host", () -> redisHost);
-    registry.add("spring.redis.port", () -> redisPort);
+    registry.add("spring.data.redis.host", () -> redisHost);
+    registry.add("spring.data.redis.port", () -> redisPort);
   }
 
   public void setUp() throws Exception {
