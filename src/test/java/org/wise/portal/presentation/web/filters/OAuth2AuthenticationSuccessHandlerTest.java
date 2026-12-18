@@ -132,4 +132,30 @@ public class OAuth2AuthenticationSuccessHandlerTest {
     assertEquals("/join?googleUserNotFound=true", response.getRedirectedUrl());
     verify(userService);
   }
+
+  @Test
+  public void testOnAuthenticationSuccess_GoogleTeacherFromSpanishPage_KeepsLocale()
+      throws Exception {
+    MockHttpServletRequest request = new MockHttpServletRequest();
+    request.getSession(true).setAttribute("SAVED_REDIRECT_URL", "/es/");
+    MockHttpServletResponse response = new MockHttpServletResponse();
+
+    Map<String, Object> claims = new HashMap<>();
+    claims.put("sub", "google-789");
+    OidcIdToken idToken = new OidcIdToken("token", null, null, claims);
+    OidcUser oidcUser = new DefaultOidcUser(Collections.singleton(new SimpleGrantedAuthority("ROLE_USER")), idToken);
+
+    OAuth2AuthenticationToken token = new OAuth2AuthenticationToken(oidcUser, oidcUser.getAuthorities(), "google");
+
+    expect(userService.retrieveUserByGoogleUserId("google-789")).andReturn(teacherUser);
+    expect(teacherUser.getUserDetails()).andReturn(userDetails);
+    expect(userDetails.getAuthorities()).andReturn(Collections.emptyList());
+    expect(teacherUser.isStudent()).andReturn(false);
+    replay(userService, teacherUser, userDetails);
+
+    handler.onAuthenticationSuccess(request, response, token);
+
+    assertEquals("/es/teacher", response.getRedirectedUrl());
+    verify(userService, teacherUser, userDetails);
+  }
 }
