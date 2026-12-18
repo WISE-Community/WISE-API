@@ -21,6 +21,8 @@ import org.wise.portal.domain.user.User;
 import org.wise.portal.service.user.UserService;
 
 import java.io.IOException;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * Handles successful OAuth2/OpenID Connect authentication.
@@ -29,6 +31,10 @@ import java.io.IOException;
  */
 @Component
 public class OAuth2AuthenticationSuccessHandler implements AuthenticationSuccessHandler {
+
+  // locales the client is built with; only these prefixes are kept from the saved redirect URL
+  private static final Pattern LOCALE_PREFIX = Pattern
+      .compile("^/(es|ja|pt|tr|zh-Hans|zh-Hant)(?=/|\\?|#|$)");
 
   @Autowired
   private UserService userService;
@@ -56,10 +62,11 @@ public class OAuth2AuthenticationSuccessHandler implements AuthenticationSuccess
       userId = oauth2User.getName();
     }
 
+    String localePath = getLocalePath(request);
     if (userId != null) {
       boolean isMicrosoft = "microsoft".equalsIgnoreCase(registrationId);
-      String notFoundRedirect = isMicrosoft ? "/join?microsoftUserNotFound=true"
-        : "/join?googleUserNotFound=true";
+      String notFoundRedirect = localePath + (isMicrosoft ? "/join?microsoftUserNotFound=true"
+        : "/join?googleUserNotFound=true");
       HttpSession session = request.getSession(false);
       if (session != null && isMicrosoft) {
         String redirectUrl = (String) session.getAttribute("SAVED_REDIRECT_URL");
@@ -76,9 +83,9 @@ public class OAuth2AuthenticationSuccessHandler implements AuthenticationSuccess
         if (user != null) {
           saveUserToSession(request, user);
           if (user.isStudent()) {
-            response.sendRedirect("/student");
+            response.sendRedirect(localePath + "/student");
           } else {
-            response.sendRedirect("/teacher");
+            response.sendRedirect(localePath + "/teacher");
           }
           return;
         } else {
@@ -93,7 +100,19 @@ public class OAuth2AuthenticationSuccessHandler implements AuthenticationSuccess
       }
     }
 
-    response.sendRedirect("/");
+    response.sendRedirect(localePath + "/");
+  }
+
+  private String getLocalePath(HttpServletRequest request) {
+    HttpSession session = request.getSession(false);
+    Object redirectUrl = session == null ? null : session.getAttribute("SAVED_REDIRECT_URL");
+    if (redirectUrl instanceof String) {
+      Matcher matcher = LOCALE_PREFIX.matcher((String) redirectUrl);
+      if (matcher.find()) {
+        return "/" + matcher.group(1);
+      }
+    }
+    return "";
   }
 
   private void saveUserToSession(HttpServletRequest request, User user) {
