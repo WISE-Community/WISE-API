@@ -24,6 +24,7 @@
 package org.wise.portal.service.vle.wise5;
 
 import java.sql.Timestamp;
+import java.util.Collection;
 import java.util.List;
 
 import org.json.JSONArray;
@@ -127,6 +128,9 @@ public interface VLEService {
   List<Annotation> getAnnotations(Run run, String nodeId, String componentId);
 
   List<Annotation> getAnnotations(Run run, Group period, String nodeId, String componentId);
+
+  List<Annotation> getAnnotationsOnStudentWork(Run run, String type,
+      Collection<Integer> studentWorkIds);
 
   /**
    * Saves Annotation in the data store

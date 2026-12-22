@@ -1,6 +1,7 @@
 package org.wise.portal.dao.annotation.wise5.impl;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.Set;
 
@@ -115,5 +116,22 @@ public class HibernateAnnotationDao extends AbstractHibernateDao<Annotation>
         .orderBy(cb.asc(annotationRoot.get("serverSaveTime")));
     TypedQuery<Annotation> query = entityManager.createQuery(cq);
     return (List<Annotation>) query.getResultList();
+  }
+
+  @Override
+  @SuppressWarnings("unchecked")
+  public List<Annotation> getAnnotationsOnStudentWork(Run run, String type,
+      Collection<Integer> studentWorkIds) {
+    if (studentWorkIds.isEmpty()) {
+      return new ArrayList<>();
+    }
+    CriteriaBuilder cb = getCriteriaBuilder();
+    CriteriaQuery<Annotation> cq = cb.createQuery(Annotation.class);
+    Root<Annotation> annotationRoot = cq.from(Annotation.class);
+    cq.select(annotationRoot).where(cb.equal(annotationRoot.get("run").get("id"), run.getId()),
+        cb.equal(annotationRoot.get("type"), type),
+        annotationRoot.get("studentWork").get("id").in(studentWorkIds));
+    TypedQuery<Annotation> query = entityManager.createQuery(cq);
+    return (List<Annotation>) (Object) query.getResultList();
   }
 }

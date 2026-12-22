@@ -26,6 +26,7 @@ package org.wise.portal.service.vle.wise5.impl;
 import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 
@@ -544,6 +545,12 @@ public class VLEServiceImpl implements VLEService {
 
   public List<Annotation> getAnnotations(Run run, Group period, String nodeId, String componentId) {
     return annotationDao.getAnnotations(run, period, nodeId, componentId);
+  }
+
+  @Override
+  public List<Annotation> getAnnotationsOnStudentWork(Run run, String type,
+      Collection<Integer> studentWorkIds) {
+    return annotationDao.getAnnotationsOnStudentWork(run, type, studentWorkIds);
   }
 
   @Override

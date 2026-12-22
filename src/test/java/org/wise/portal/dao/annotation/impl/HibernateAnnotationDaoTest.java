@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.sql.Timestamp;
+import java.util.Arrays;
 import java.util.Calendar;
 import java.util.HashSet;
 import java.util.List;
@@ -14,10 +15,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.wise.portal.dao.WISEHibernateTest;
 import org.wise.portal.dao.annotation.wise5.AnnotationDao;
+import org.wise.portal.dao.work.StudentWorkDao;
 import org.wise.portal.domain.group.Group;
 import org.wise.portal.domain.run.Run;
 import org.wise.portal.domain.workgroup.Workgroup;
 import org.wise.vle.domain.annotation.wise5.Annotation;
+import org.wise.vle.domain.work.StudentWork;
 
 @SpringBootTest
 public class HibernateAnnotationDaoTest extends WISEHibernateTest {
@@ -27,6 +30,9 @@ public class HibernateAnnotationDaoTest extends WISEHibernateTest {
 
   @Autowired
   private AnnotationDao<Annotation> annotationDao;
+
+  @Autowired
+  private StudentWorkDao<StudentWork> studentWorkDao;
 
   @Test
   public void getAnnotations_AnnotationDoesNotExist_ShouldReturnEmptyList() {
@@ -67,6 +73,53 @@ public class HibernateAnnotationDaoTest extends WISEHibernateTest {
     assertEquals(2, annotations.size());
     assertTrue(annotations.contains(annotation1));
     assertTrue(annotations.contains(annotation2));
+  }
+
+  @Test
+  public void getAnnotationsOnStudentWork_ShouldReturnOnlyTheTypeOnThatWork() {
+    StudentWork post = createStudentWork(workgroup1);
+    StudentWork otherPost = createStudentWork(workgroup2);
+    Annotation flag = createAnnotationOn(post, "inappropriateFlag", NODE_ID2, COMPONENT_ID2);
+    createAnnotationOn(post, COMMENT_TYPE, NODE_ID1, COMPONENT_ID1);
+    createAnnotationOn(otherPost, "inappropriateFlag", NODE_ID1, COMPONENT_ID1);
+    List<Annotation> annotations = annotationDao.getAnnotationsOnStudentWork(run1,
+        "inappropriateFlag", Arrays.asList(post.getId()));
+    assertEquals(1, annotations.size());
+    assertTrue(annotations.contains(flag));
+  }
+
+  @Test
+  public void getAnnotationsOnStudentWork_NoStudentWork_ShouldReturnEmptyList() {
+    StudentWork post = createStudentWork(workgroup1);
+    createAnnotationOn(post, "inappropriateFlag", NODE_ID1, COMPONENT_ID1);
+    assertTrue(annotationDao.getAnnotationsOnStudentWork(run1, "inappropriateFlag",
+        Arrays.asList()).isEmpty());
+  }
+
+  private StudentWork createStudentWork(Workgroup workgroup) {
+    StudentWork studentWork = new StudentWork();
+    Timestamp timestamp = new Timestamp(Calendar.getInstance().getTimeInMillis());
+    studentWork.setClientSaveTime(timestamp);
+    studentWork.setServerSaveTime(timestamp);
+    studentWork.setRun(workgroup.getRun());
+    studentWork.setPeriod(workgroup.getPeriod());
+    studentWork.setWorkgroup(workgroup);
+    studentWork.setNodeId(NODE_ID1);
+    studentWork.setComponentId(COMPONENT_ID1);
+    studentWork.setIsAutoSave(false);
+    studentWork.setIsSubmit(true);
+    studentWork.setStudentData("{}");
+    studentWorkDao.save(studentWork);
+    return studentWork;
+  }
+
+  private Annotation createAnnotationOn(StudentWork studentWork, String type, String nodeId,
+      String componentId) {
+    Annotation annotation = createAnnotation(run1, run1Period1, teacherWorkgroup1,
+        studentWork.getWorkgroup(), type, nodeId, componentId, DUMMY_ANNOTATION_DATA);
+    annotation.setStudentWork(studentWork);
+    annotationDao.save(annotation);
+    return annotation;
   }
 
   private void createAndRetrieveAnnotations(String createAnnotationNodeId,
