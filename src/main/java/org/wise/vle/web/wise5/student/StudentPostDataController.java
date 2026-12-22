@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Objects;
 
 import jakarta.servlet.http.HttpServletResponse;
 
@@ -87,7 +88,8 @@ public class StudentPostDataController {
           for (int c = 0; c < studentWorkJSONArray.length(); c++) {
             try {
               JSONObject studentWorkJSONObject = studentWorkJSONArray.getJSONObject(c);
-              if (!canSaveStudentWorkOrEvent(studentWorkJSONObject, workgroup)) {
+              if (!canSaveStudentWorkOrEvent(studentWorkJSONObject, workgroup)
+                  || !isNewOrOwnStudentWork(studentWorkJSONObject)) {
                 continue;
               }
               StudentWork studentWork = vleService.saveStudentWork(
@@ -149,7 +151,8 @@ public class StudentPostDataController {
           for (int e = 0; e < eventsJSONArray.length(); e++) {
             try {
               JSONObject eventJSONObject = eventsJSONArray.getJSONObject(e);
-              if (!canSaveStudentWorkOrEvent(eventJSONObject, workgroup)) {
+              if (!canSaveStudentWorkOrEvent(eventJSONObject, workgroup)
+                  || !isNewOrOwnEvent(eventJSONObject)) {
                 continue;
               }
               Event event = vleService.saveEvent(
@@ -191,7 +194,8 @@ public class StudentPostDataController {
           for (int a = 0; a < annotationsJSONArray.length(); a++) {
             try {
               JSONObject annotationJSONObject = annotationsJSONArray.getJSONObject(a);
-              if (!canSaveAnnotation(annotationJSONObject, workgroup)) {
+              if (!canSaveAnnotation(annotationJSONObject, workgroup)
+                  || !isNewOrOwnAnnotation(annotationJSONObject)) {
                 continue;
               }
               Annotation annotation;
@@ -293,6 +297,72 @@ public class StudentPostDataController {
     } catch (IOException e) {
       e.printStackTrace();
     }
+  }
+
+  private boolean isNewOrOwnStudentWork(JSONObject studentWork) {
+    if (studentWork.isNull("id")) {
+      return true;
+    }
+    List<StudentWork> stored = vleService.getStudentWorkList(studentWork.optInt("id"), null, null,
+        null, null, null, null, null, null, null, false);
+    if (stored.isEmpty()) {
+      return false;
+    }
+    StudentWork existing = stored.get(0);
+    return isSameRunAndComponent(studentWork, existing.getRun(), existing.getNodeId(),
+        existing.getComponentId())
+        && Objects.equals(idOf(existing.getWorkgroup()), getId(studentWork, "workgroupId"))
+        && Objects.equals(existing.getComponentType(),
+            studentWork.optString("componentType", null));
+  }
+
+  private boolean isNewOrOwnEvent(JSONObject event) {
+    if (event.isNull("id")) {
+      return true;
+    }
+    List<Event> stored = vleService.getEvents(event.optInt("id"), null, null, null, null, null,
+        null, null, null, null, null);
+    if (stored.isEmpty()) {
+      return false;
+    }
+    Event existing = stored.get(0);
+    return isSameRunAndComponent(event, existing.getRun(), existing.getNodeId(),
+        existing.getComponentId())
+        && Objects.equals(idOf(existing.getWorkgroup()), getId(event, "workgroupId"));
+  }
+
+  private boolean isNewOrOwnAnnotation(JSONObject annotation) {
+    if (annotation.isNull("id")) {
+      return true;
+    }
+    List<Annotation> stored = vleService.getAnnotations(annotation.optInt("id"), null, null, null,
+        null, null, null, null, null, null, null);
+    if (stored.isEmpty()) {
+      return false;
+    }
+    Annotation existing = stored.get(0);
+    return isSameRunAndComponent(annotation, existing.getRun(), existing.getNodeId(),
+        existing.getComponentId())
+        && Objects.equals(idOf(existing.getFromWorkgroup()), getId(annotation, "fromWorkgroupId"))
+        && Objects.equals(idOf(existing.getToWorkgroup()), getId(annotation, "toWorkgroupId"))
+        && Objects.equals(existing.getType(), annotation.optString("type", null));
+  }
+
+  // The period is not compared: moving a workgroup to another period leaves its saved rows under
+  // the old period.
+  private boolean isSameRunAndComponent(JSONObject request, Run run, String nodeId,
+      String componentId) {
+    return run != null && Objects.equals(run.getId(), getId(request, "runId"))
+        && Objects.equals(nodeId, request.optString("nodeId", null))
+        && Objects.equals(componentId, request.optString("componentId", null));
+  }
+
+  private Long idOf(Workgroup workgroup) {
+    return workgroup == null ? null : workgroup.getId();
+  }
+
+  private Long getId(JSONObject jsonObject, String key) {
+    return jsonObject.isNull(key) ? null : jsonObject.optLong(key);
   }
 
   private boolean canSaveStudentWorkOrEvent(JSONObject jsonObject, Workgroup workgroup) {
