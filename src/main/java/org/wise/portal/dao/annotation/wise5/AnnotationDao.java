@@ -8,6 +8,7 @@ import org.wise.vle.domain.annotation.wise5.Annotation;
 import org.wise.vle.domain.work.NotebookItem;
 import org.wise.vle.domain.work.StudentWork;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Set;
 
@@ -29,4 +30,7 @@ public interface AnnotationDao<T extends Annotation> extends SimpleDao<T> {
 
   List<Annotation> getAnnotationsToWorkgroups(Set<Workgroup> workgroups, String nodeId,
       String componentId);
+
+  List<Annotation> getAnnotationsOnStudentWork(Run run, String type,
+      Collection<Integer> studentWorkIds);
 }

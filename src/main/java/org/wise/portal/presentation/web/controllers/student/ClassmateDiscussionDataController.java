@@ -29,8 +29,10 @@ public class ClassmateDiscussionDataController extends ClassmateDataController {
       @PathVariable("runId") Run run, @PathVariable Long periodId, @PathVariable String nodeId,
       @PathVariable String componentId) throws IOException, JSONException, ObjectNotFoundException {
     Group period = groupService.retrieveById(periodId);
-    if (isAllowedToGetData(auth, run, period, nodeId, componentId)) {
-      return getStudentWork(run, period, nodeId, componentId);
+    boolean isTeacher = isTeacherOfRun(auth, run);
+    if (isAllowedToGetData(auth, isTeacher, run, period, nodeId, componentId)) {
+      List<StudentWork> studentWork = getStudentWork(run, period, nodeId, componentId);
+      return isTeacher ? studentWork : getVisiblePosts(run, studentWork);
     } else {
       throw new AccessDeniedException(NOT_PERMITTED);
     }
@@ -41,16 +43,35 @@ public class ClassmateDiscussionDataController extends ClassmateDataController {
       @PathVariable("runId") Run run, @PathVariable Long periodId, @PathVariable String nodeId,
       @PathVariable String componentId) throws IOException, JSONException, ObjectNotFoundException {
     Group period = groupService.retrieveById(periodId);
-    if (isAllowedToGetData(auth, run, period, nodeId, componentId)) {
-      return getAnnotations(run, period, nodeId, componentId);
+    boolean isTeacher = isTeacherOfRun(auth, run);
+    if (isAllowedToGetData(auth, isTeacher, run, period, nodeId, componentId)) {
+      if (isTeacher) {
+        return getAnnotations(run, period, nodeId, componentId);
+      }
+      List<StudentWork> submitted = DiscussionStudentProjection
+          .submitted(getStudentWork(run, period, nodeId, componentId));
+      List<Annotation> flags = getFlags(run, submitted);
+      return DiscussionStudentProjection
+          .flagsOn(DiscussionStudentProjection.notHidden(submitted, flags), flags);
     } else {
       throw new AccessDeniedException(NOT_PERMITTED);
     }
   }
 
-  private boolean isAllowedToGetData(Authentication auth, Run run, Group period, String nodeId,
-      String componentId) throws IOException, JSONException, ObjectNotFoundException {
-    return (isTeacherOfRun(auth, run) || isStudentInRunAndPeriod(auth, run, period))
+  private List<StudentWork> getVisiblePosts(Run run, List<StudentWork> studentWork) {
+    List<StudentWork> submitted = DiscussionStudentProjection.submitted(studentWork);
+    return DiscussionStudentProjection.notHidden(submitted, getFlags(run, submitted));
+  }
+
+  private List<Annotation> getFlags(Run run, List<StudentWork> posts) {
+    return vleService.getAnnotationsOnStudentWork(run,
+        DiscussionStudentProjection.INAPPROPRIATE_FLAG, DiscussionStudentProjection.ids(posts));
+  }
+
+  private boolean isAllowedToGetData(Authentication auth, boolean isTeacher, Run run,
+      Group period, String nodeId, String componentId)
+      throws IOException, JSONException, ObjectNotFoundException {
+    return (isTeacher || isStudentInRunAndPeriod(auth, run, period))
         && isDiscussionComponent(run, nodeId, componentId);
   }
 
