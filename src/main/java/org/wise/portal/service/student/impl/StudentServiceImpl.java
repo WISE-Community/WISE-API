@@ -150,7 +150,7 @@ public class StudentServiceImpl implements StudentService {
     List<Workgroup> workgroupsForThisRun = workgroupService.getWorkgroupListByRunAndUser(run,
         studentUser);
     if (workgroupsForThisRun.size() > 0) {
-      Workgroup workgroupForThisRun = workgroupsForThisRun.get(0);
+      Workgroup workgroupForThisRun = workgroupsForThisRun.getFirst();
       studentRunInfo.setWorkgroup(workgroupForThisRun);
     }
     return studentRunInfo;

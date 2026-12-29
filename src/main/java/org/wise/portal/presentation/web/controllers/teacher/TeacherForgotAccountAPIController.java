@@ -53,7 +53,7 @@ public class TeacherForgotAccountAPIController {
     if (users.isEmpty()) {
       response = getEmailNotFoundErrorResponse();
     } else {
-      User user = users.get(0);
+      User user = users.getFirst();
       String username = user.getUserDetails().getUsername();
       String from = appProperties.getProperty("portalemailaddress");
       String[] to = new String[] { email };

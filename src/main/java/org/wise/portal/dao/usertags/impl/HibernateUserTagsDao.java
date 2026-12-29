@@ -34,7 +34,7 @@ public class HibernateUserTagsDao extends AbstractHibernateDao<UserTag>
     cq.select(tagsRoot).where(predicates.toArray(new Predicate[predicates.size()]));
     TypedQuery<UserTagImpl> query = entityManager.createQuery(cq);
     List<UserTagImpl> tagsResultList = query.getResultList();
-    return tagsResultList.isEmpty() ? null : tagsResultList.get(0);
+    return tagsResultList.isEmpty() ? null : tagsResultList.getFirst();
   }
 
   @SuppressWarnings("unchecked")
@@ -60,6 +60,6 @@ public class HibernateUserTagsDao extends AbstractHibernateDao<UserTag>
     cq.select(tagsRoot).where(predicates.toArray(new Predicate[predicates.size()]));
     TypedQuery<UserTagImpl> query = entityManager.createQuery(cq);
     List<UserTagImpl> tagsResultList = query.getResultList();
-    return tagsResultList.isEmpty() ? null : tagsResultList.get(0);
+    return tagsResultList.isEmpty() ? null : tagsResultList.getFirst();
   }
 }

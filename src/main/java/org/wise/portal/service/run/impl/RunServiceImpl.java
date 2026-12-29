@@ -477,7 +477,7 @@ public class RunServiceImpl implements RunService {
     List<Permission> permissions = aclService.getPermissions(run, user.getUserDetails());
     // for runs, a user can have at most one permission per run
     if (!permissions.isEmpty()) {
-      Permission permission = permissions.get(0);
+      Permission permission = permissions.getFirst();
       if (permission.equals(BasePermission.READ)) {
         return UserDetailsService.RUN_READ_ROLE;
       } else if (permission.equals(BasePermission.WRITE)) {

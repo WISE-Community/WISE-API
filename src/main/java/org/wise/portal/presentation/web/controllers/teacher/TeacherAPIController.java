@@ -108,7 +108,7 @@ public class TeacherAPIController extends UserAPIController {
     User user = userService.retrieveUserByUsername(auth.getName());
     List<Run> runsOfProject = runService.getProjectRuns(projectId);
     if (runsOfProject.size() > 0) {
-      Run run = runsOfProject.get(0);
+      Run run = runsOfProject.getFirst();
       if (run.getLastRun() != null) {
         return getRunMap(user, run);
       }

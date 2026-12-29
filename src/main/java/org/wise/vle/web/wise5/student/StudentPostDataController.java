@@ -77,7 +77,7 @@ public class StudentPostDataController {
         if (workgroups.size() == 0) {
           return;
         }
-        Workgroup workgroup = workgroups.get(0);
+        Workgroup workgroup = workgroups.getFirst();
         // maps nodeId_componentId to StudentWork.
         HashMap<String, StudentWork> savedStudentWorkList = new HashMap<>();
         // Used later for handling simultaneous POST of CRater annotation
@@ -308,7 +308,7 @@ public class StudentPostDataController {
     if (stored.isEmpty()) {
       return false;
     }
-    StudentWork existing = stored.get(0);
+    StudentWork existing = stored.getFirst();
     return isSameRunAndComponent(studentWork, existing.getRun(), existing.getNodeId(),
         existing.getComponentId())
         && Objects.equals(idOf(existing.getWorkgroup()), getId(studentWork, "workgroupId"))
@@ -325,7 +325,7 @@ public class StudentPostDataController {
     if (stored.isEmpty()) {
       return false;
     }
-    Event existing = stored.get(0);
+    Event existing = stored.getFirst();
     return isSameRunAndComponent(event, existing.getRun(), existing.getNodeId(),
         existing.getComponentId())
         && Objects.equals(idOf(existing.getWorkgroup()), getId(event, "workgroupId"));
@@ -340,7 +340,7 @@ public class StudentPostDataController {
     if (stored.isEmpty()) {
       return false;
     }
-    Annotation existing = stored.get(0);
+    Annotation existing = stored.getFirst();
     return isSameRunAndComponent(annotation, existing.getRun(), existing.getNodeId(),
         existing.getComponentId())
         && Objects.equals(idOf(existing.getFromWorkgroup()), getId(annotation, "fromWorkgroupId"))

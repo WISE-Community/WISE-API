@@ -316,7 +316,7 @@ public class ProjectServiceImpl implements ProjectService {
       if (permissions.contains(BasePermission.ADMINISTRATION)) {
         return UserDetailsService.PROJECT_SHARE_ROLE;
       }
-      Permission permission = permissions.get(0);
+      Permission permission = permissions.getFirst();
       if (permission.equals(BasePermission.READ)) {
         return UserDetailsService.PROJECT_READ_ROLE;
       } else if (permission.equals(BasePermission.WRITE)) {

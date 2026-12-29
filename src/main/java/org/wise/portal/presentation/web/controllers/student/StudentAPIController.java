@@ -124,7 +124,7 @@ public class StudentAPIController extends UserAPIController {
     User user = userService.retrieveUserByUsername(auth.getName());
     for (User member : presentMembers) {
       if (workgroupService.isUserInAnyWorkgroupForRun(member, run)) {
-        workgroup = workgroupService.getWorkgroupListByRunAndUser(run, member).get(0);
+        workgroup = workgroupService.getWorkgroupListByRunAndUser(run, member).getFirst();
       }
     }
     if (workgroup == null) {
@@ -426,7 +426,7 @@ public class StudentAPIController extends UserAPIController {
     }
     Workgroup workgroupOfUserBeingAdded = null;
     if (workgroupService.isUserInAnyWorkgroupForRun(user, run)) {
-      workgroupOfUserBeingAdded = workgroupService.getWorkgroupListByRunAndUser(run, user).get(0);
+      workgroupOfUserBeingAdded = workgroupService.getWorkgroupListByRunAndUser(run, user).getFirst();
     }
     if (signedInWorkgroup == null && workgroupOfUserBeingAdded == null) {
       return null;

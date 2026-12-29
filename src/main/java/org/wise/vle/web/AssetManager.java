@@ -138,7 +138,7 @@ public class AssetManager {
         } else {
           // this is a request from the student of the run who wants to see their assets
           List<Workgroup> workgroupListByRunAndUser = workgroupService.getWorkgroupListByRunAndUser(run, user);
-          Workgroup workgroup = workgroupListByRunAndUser.get(0);
+          Workgroup workgroup = workgroupListByRunAndUser.getFirst();
           Long workgroupId = workgroup.getId();
           String dirName = run.getId() + "/" + workgroupId + "/unreferenced";
           String path = appProperties.getProperty("studentuploads_base_dir");
@@ -158,7 +158,7 @@ public class AssetManager {
         }
 
         List<Workgroup> workgroupListByRunAndUser = workgroupService.getWorkgroupListByRunAndUser(run, user);
-        Workgroup workgroup = workgroupListByRunAndUser.get(0);
+        Workgroup workgroup = workgroupListByRunAndUser.getFirst();
         Long workgroupId = workgroup.getId();
         String dirName = run.getId() + "/" + workgroupId + "/unreferenced";
         String path = appProperties.getProperty("studentuploads_base_dir");
@@ -188,7 +188,7 @@ public class AssetManager {
         }
 
         List<Workgroup> workgroupListByRunAndUser = workgroupService.getWorkgroupListByRunAndUser(run, user);
-        Workgroup workgroup = workgroupListByRunAndUser.get(0);
+        Workgroup workgroup = workgroupListByRunAndUser.getFirst();
         Long workgroupId = workgroup.getId();
         String dirName = run.getId() + "/" + workgroupId + "/unreferenced";
         String path = appProperties.getProperty("studentuploads_base_dir");
@@ -207,7 +207,7 @@ public class AssetManager {
           e.printStackTrace();
         }
         List<Workgroup> workgroupListByRunAndUser = workgroupService.getWorkgroupListByRunAndUser(run, user);
-        Workgroup workgroup = workgroupListByRunAndUser.get(0);
+        Workgroup workgroup = workgroupListByRunAndUser.getFirst();
         Long workgroupId = workgroup.getId();
         String dirName = run.getId() + "/" + workgroupId + "/unreferenced";
         String referencedDirName = "";
@@ -231,7 +231,7 @@ public class AssetManager {
         }
 
         List<Workgroup> workgroupListByRunAndUser = workgroupService.getWorkgroupListByRunAndUser(run, user);
-        Workgroup workgroup = workgroupListByRunAndUser.get(0);
+        Workgroup workgroup = workgroupListByRunAndUser.getFirst();
         Long workgroupId = workgroup.getId();
         String dirName = run.getId() + "/" + workgroupId + "/unreferenced";
         String path = appProperties.getProperty("studentuploads_base_dir");
