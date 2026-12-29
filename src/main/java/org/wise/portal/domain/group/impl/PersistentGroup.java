@@ -41,7 +41,6 @@ import jakarta.persistence.Version;
 
 import lombok.Getter;
 import lombok.Setter;
-import org.hibernate.annotations.Cascade;
 import org.hibernate.proxy.HibernateProxy;
 import org.wise.portal.domain.group.Group;
 import org.wise.portal.domain.user.User;
@@ -102,8 +101,8 @@ public class PersistentGroup implements Group {
   @Setter
   private String name;
 
-  @ManyToOne(targetEntity = PersistentGroup.class, fetch = FetchType.LAZY, cascade = CascadeType.PERSIST)
-  @Cascade({ org.hibernate.annotations.CascadeType.SAVE_UPDATE })
+  @ManyToOne(targetEntity = PersistentGroup.class, fetch = FetchType.LAZY,
+      cascade = { CascadeType.PERSIST, CascadeType.MERGE })
   @JoinColumn(name = COLUMN_NAME_PARENT_FK)
   @Getter
   @Setter

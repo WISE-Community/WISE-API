@@ -6,16 +6,16 @@
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <%@ include file="../../favicon.jsp"%>
 
-<link href="${contextPath}/<spring:theme code="globalstyles"/>" media="screen" rel="stylesheet" type="text/css" />
-<link href="${contextPath}/<spring:theme code="stylesheet"/>" media="screen" rel="stylesheet" type="text/css" />
-<link href="${contextPath}/<spring:theme code="jquerystylesheet"/>" media="screen" rel="stylesheet" type="text/css" />
+<link href="${contextPath}/<spring:message code="globalstyles"/>" media="screen" rel="stylesheet" type="text/css" />
+<link href="${contextPath}/<spring:message code="stylesheet"/>" media="screen" rel="stylesheet" type="text/css" />
+<link href="${contextPath}/<spring:message code="jquerystylesheet"/>" media="screen" rel="stylesheet" type="text/css" />
 <c:if test="${textDirection == 'rtl' }">
-    <link href="${contextPath}/<spring:theme code="rtlstylesheet"/>" rel="stylesheet" type="text/css" >
+    <link href="${contextPath}/<spring:message code="rtlstylesheet"/>" rel="stylesheet" type="text/css" >
 </c:if>
 
-<script type="text/javascript" src="${contextPath}/<spring:theme code="jquerysource"/>"></script>
-<script type="text/javascript" src="${contextPath}/<spring:theme code="jqueryuisource"/>"></script>
-<script src="${contextPath}/<spring:theme code="generalsource" />" type="text/javascript"></script>
+<script type="text/javascript" src="${contextPath}/<spring:message code="jquerysource"/>"></script>
+<script type="text/javascript" src="${contextPath}/<spring:message code="jqueryuisource"/>"></script>
+<script src="${contextPath}/<spring:message code="generalsource" />" type="text/javascript"></script>
 
 <script type="text/javascript">
 $(document).ready(function() {

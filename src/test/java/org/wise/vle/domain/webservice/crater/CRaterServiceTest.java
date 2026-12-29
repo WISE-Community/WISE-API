@@ -19,6 +19,9 @@ import org.springframework.web.client.RestClient;
 @ExtendWith(EasyMockExtension.class)
 public class CRaterServiceTest {
 
+  // CRater rejects requests that do not declare the charset
+  private static final String REQUIRED_CONTENT_TYPE = "application/json;charset=UTF-8";
+
   private CRaterService cRaterService;
 
   @Mock
@@ -61,6 +64,7 @@ public class CRaterServiceTest {
     expect(appProperties.getProperty("cRater_scoring_url")).andReturn(scoringUrl);
     replay(appProperties);
     mockServer.expect(requestTo(scoringUrl)).andExpect(method(HttpMethod.POST))
+        .andExpect(header("Content-Type", REQUIRED_CONTENT_TYPE))
         .andRespond(withSuccess("{}", MediaType.APPLICATION_JSON));
     cRaterService.getCRaterResponse(request);
     verify(appProperties);
@@ -75,6 +79,7 @@ public class CRaterServiceTest {
     expect(appProperties.getProperty("cRater_verification_url")).andReturn(verifyUrl);
     replay(appProperties);
     mockServer.expect(requestTo(verifyUrl)).andExpect(method(HttpMethod.POST))
+        .andExpect(header("Content-Type", REQUIRED_CONTENT_TYPE))
         .andRespond(withSuccess("{}", MediaType.APPLICATION_JSON));
     cRaterService.getCRaterResponse(request);
     verify(appProperties);
@@ -91,6 +96,7 @@ public class CRaterServiceTest {
     expect(appProperties.getProperty("berkeley_cRater_scoring_url")).andReturn(berkeleyScoringUrl);
     replay(appProperties);
     mockServer.expect(requestTo(berkeleyScoringUrl)).andExpect(method(HttpMethod.POST))
+        .andExpect(header("Content-Type", REQUIRED_CONTENT_TYPE))
         .andRespond(withSuccess("{}", MediaType.APPLICATION_JSON));
     cRaterService.getCRaterResponse(request);
     verify(appProperties);
@@ -106,6 +112,7 @@ public class CRaterServiceTest {
         .andReturn(berkeleyVerifyUrl);
     replay(appProperties);
     mockServer.expect(requestTo(berkeleyVerifyUrl)).andExpect(method(HttpMethod.POST))
+        .andExpect(header("Content-Type", REQUIRED_CONTENT_TYPE))
         .andRespond(withSuccess("{}", MediaType.APPLICATION_JSON));
     cRaterService.getCRaterResponse(request);
     verify(appProperties);
@@ -123,6 +130,7 @@ public class CRaterServiceTest {
     expect(appProperties.getProperty("cRater_scoring_url")).andReturn(scoringUrl);
     replay(appProperties);
     mockServer.expect(requestTo(scoringUrl)).andExpect(method(HttpMethod.POST))
+        .andExpect(header("Content-Type", REQUIRED_CONTENT_TYPE))
         .andRespond(withServerError());
     cRaterService.getCRaterResponse(request);
     verify(appProperties);

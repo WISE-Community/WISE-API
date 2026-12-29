@@ -5,8 +5,8 @@
 <head>
     <meta http-equiv="Content-Type" content="text/html;charset=utf-8"/>
 
-    <link href="${contextPath}/<spring:theme code="globalstyles"/>" media="screen" rel="stylesheet" type="text/css"/>
-    <link rel="shortcut icon" href="${contextPath}/<spring:theme code="favicon"/>"/>
+    <link href="${contextPath}/<spring:message code="globalstyles"/>" media="screen" rel="stylesheet" type="text/css"/>
+    <link rel="shortcut icon" href="${contextPath}/<spring:message code="favicon"/>"/>
 
     <title><spring:message code="wiseAdmin"/></title>
 

@@ -58,6 +58,20 @@ public class HibernateUserDaoTest extends AbstractTransactionalDbTests {
   }
 
   @Test
+  public void save_DetachedUser_ShouldUpdateUserAndDetails() throws Exception {
+    flush();
+    int numUsers = countRowsInTable("users");
+    sessionFactory.getCurrentSession().clear();
+    teacher1.getUserDetails().setEmailAddress("detached@bikinibottom.com");
+    userDao.save(teacher1);
+    flush();
+    sessionFactory.getCurrentSession().clear();
+    assertEquals(numUsers, countRowsInTable("users"));
+    assertEquals("detached@bikinibottom.com",
+        userDao.getById(teacher1.getId()).getUserDetails().getEmailAddress());
+  }
+
+  @Test
   public void retrieveByUserDetails_ShouldReturnTheUser() {
     UserDetails userDetails = teacher1.getUserDetails();
     User user = userDao.retrieveByUserDetails(userDetails);

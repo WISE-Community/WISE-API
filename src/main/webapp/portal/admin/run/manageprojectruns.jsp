@@ -5,25 +5,25 @@
 <head>
     <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
     <meta http-equiv="X-UA-Compatible" content="chrome=1" />
-    <link rel="shortcut icon" href="${contextPath}/<spring:theme code="favicon"/>" />
+    <link rel="shortcut icon" href="${contextPath}/<spring:message code="favicon"/>" />
     <title><spring:message code="wiseAdmin" /></title>
 
-    <link href="${contextPath}/<spring:theme code="globalstyles"/>" media="screen" rel="stylesheet"  type="text/css" />
-    <link href="${contextPath}/<spring:theme code="stylesheet"/>" media="screen" rel="stylesheet"  type="text/css" />
-    <link href="${contextPath}/<spring:theme code="jquerystylesheet"/>" media="screen" rel="stylesheet" type="text/css" />
-    <link href="${contextPath}/<spring:theme code="teacherhomepagestylesheet"/>" media="screen" rel="stylesheet" type="text/css" />
-    <link href="${contextPath}/<spring:theme code="teacherrunstylesheet"/>" media="screen" rel="stylesheet"  type="text/css" />
-    <link href="${contextPath}/<spring:theme code="jquerydatatables.css"/>" media="screen" rel="stylesheet"  type="text/css" />
-    <link href="${contextPath}/<spring:theme code="facetedfilter.css"/>" media="screen" rel="stylesheet"  type="text/css" />
+    <link href="${contextPath}/<spring:message code="globalstyles"/>" media="screen" rel="stylesheet"  type="text/css" />
+    <link href="${contextPath}/<spring:message code="stylesheet"/>" media="screen" rel="stylesheet"  type="text/css" />
+    <link href="${contextPath}/<spring:message code="jquerystylesheet"/>" media="screen" rel="stylesheet" type="text/css" />
+    <link href="${contextPath}/<spring:message code="teacherhomepagestylesheet"/>" media="screen" rel="stylesheet" type="text/css" />
+    <link href="${contextPath}/<spring:message code="teacherrunstylesheet"/>" media="screen" rel="stylesheet"  type="text/css" />
+    <link href="${contextPath}/<spring:message code="jquerydatatables.css"/>" media="screen" rel="stylesheet"  type="text/css" />
+    <link href="${contextPath}/<spring:message code="facetedfilter.css"/>" media="screen" rel="stylesheet"  type="text/css" />
     <c:if test="${textDirection == 'rtl' }">
-        <link href="${contextPath}/<spring:theme code="facetedfilter-rtl.css"/>" rel="stylesheet" type="text/css" >
+        <link href="${contextPath}/<spring:message code="facetedfilter-rtl.css"/>" rel="stylesheet" type="text/css" >
     </c:if>
 
-    <script src="${contextPath}/<spring:theme code="jquerysource"/>" type="text/javascript"></script>
-    <script src="${contextPath}/<spring:theme code="jquerydatatables.js"/>" type="text/javascript"></script>
-    <script src="${contextPath}/<spring:theme code="generalsource"/>" type="text/javascript"></script>
-    <script src="${contextPath}/<spring:theme code="jqueryuisource"/>" type="text/javascript"></script>
-    <script src="${contextPath}/<spring:theme code="facetedfilter.js"/>" type="text/javascript"></script>
+    <script src="${contextPath}/<spring:message code="jquerysource"/>" type="text/javascript"></script>
+    <script src="${contextPath}/<spring:message code="jquerydatatables.js"/>" type="text/javascript"></script>
+    <script src="${contextPath}/<spring:message code="generalsource"/>" type="text/javascript"></script>
+    <script src="${contextPath}/<spring:message code="jqueryuisource"/>" type="text/javascript"></script>
+    <script src="${contextPath}/<spring:message code="facetedfilter.js"/>" type="text/javascript"></script>
 
     <!-- TODO: move to separate js setup file (will require js i18n implementation for portal) -->
     <script type="text/javascript">
@@ -309,7 +309,7 @@
                                                 <!-- the project run is shared with the logged-in user. -->
                                                 <c:set var="ownership" value="shared" />
                                                 <div class="sharedIcon">
-                                                    <img src="${contextPath}/<spring:theme code="shared"/>" alt="shared project" /> <spring:message code="teacher.management.projectruntabs.ownedBy"/>
+                                                    <img src="${contextPath}/<spring:message code="shared"/>" alt="shared project" /> <spring:message code="teacher.management.projectruntabs.ownedBy"/>
                                                         ${run.owner.userDetails.firstname} ${run.owner.userDetails.lastname}
                                                 </div>
                                                 <!-- let the user unshare self from the run. -->
@@ -365,18 +365,18 @@
                                                     </td>
                                                 </tr>
                                             </c:forEach>
-                                            <tr><td colspan="2" class="manageStudentGroups"><a class="manageStudents" runId="${run.id}" title="<spring:message code="teacher.management.projectruntabs.manageStudents"/>: ${run.name} (<spring:message code="run_id"/> ${run.id})" id="runId=${run.id}"><img class="icon" alt="groups" src="${contextPath}/<spring:theme code="connected"/>" /><span><spring:message code="teacher.management.projectruntabs.manageStudents"/></span></a></td></tr>
+                                            <tr><td colspan="2" class="manageStudentGroups"><a class="manageStudents" runId="${run.id}" title="<spring:message code="teacher.management.projectruntabs.manageStudents"/>: ${run.name} (<spring:message code="run_id"/> ${run.id})" id="runId=${run.id}"><img class="icon" alt="groups" src="${contextPath}/<spring:message code="connected"/>" /><span><spring:message code="teacher.management.projectruntabs.manageStudents"/></span></a></td></tr>
                                         </table>
                                     </td>
                                     <td>
 
                                         <ul class="actionList">
-                                            <li><a class="classroomMonitor" wiseVersion="${run.project.wiseVersion == null ? 4 : run.project.wiseVersion}" runId="${run.id}" title="<spring:message code="teacher.management.projectruntabs.monitorTitle"/> ${run.name} (<spring:message code="run_id"/> ${run.id})" id="runId=${run.id}&gradingType=monitor"><img class="icon" alt="monitor" src="${contextPath}/<spring:theme code="bar_chart"/>" /><span><spring:message code="teacher.management.projectruntabs.gradingTool"/></span></a></li>
+                                            <li><a class="classroomMonitor" wiseVersion="${run.project.wiseVersion == null ? 4 : run.project.wiseVersion}" runId="${run.id}" title="<spring:message code="teacher.management.projectruntabs.monitorTitle"/> ${run.name} (<spring:message code="run_id"/> ${run.id})" id="runId=${run.id}&gradingType=monitor"><img class="icon" alt="monitor" src="${contextPath}/<spring:message code="bar_chart"/>" /><span><spring:message code="teacher.management.projectruntabs.gradingTool"/></span></a></li>
                                         </ul>
                                         <ul class="actionList">
                                             <li>
-                                                <spring:message code="teacher.management.projectruntabs.projectLabel"/>&nbsp;<a href="${contextPath}/previewproject.html?projectId=${run.project.id}" target="_blank"><img class="icon" alt="preview" src="${contextPath}/<spring:theme code="screen"/>" /><span><spring:message code="preview"/></span></a>
-                                                |&nbsp;<a onclick="if(confirm('<spring:message code="teacher.management.projectruntabs.editWarning"/>')){window.top.location='${contextPath}/api/author/authorproject.html?projectId=${run.project.id}';} return true;"><img class="icon" alt="edit" src="${contextPath}/<spring:theme code="edit"/>" /><span><spring:message code="teacher.management.projectruntabs.edit"/></span></a>
+                                                <spring:message code="teacher.management.projectruntabs.projectLabel"/>&nbsp;<a href="${contextPath}/previewproject.html?projectId=${run.project.id}" target="_blank"><img class="icon" alt="preview" src="${contextPath}/<spring:message code="screen"/>" /><span><spring:message code="preview"/></span></a>
+                                                |&nbsp;<a onclick="if(confirm('<spring:message code="teacher.management.projectruntabs.editWarning"/>')){window.top.location='${contextPath}/api/author/authorproject.html?projectId=${run.project.id}';} return true;"><img class="icon" alt="edit" src="${contextPath}/<spring:message code="edit_icon"/>" /><span><spring:message code="teacher.management.projectruntabs.edit"/></span></a>
                                             </li>
                                         </ul>
                                     </td>

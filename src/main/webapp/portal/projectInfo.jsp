@@ -4,16 +4,16 @@
 <html dir="${textDirection}">
 <head>
 
-<link href="${contextPath}/<spring:theme code="globalstyles"/>" media="screen" rel="stylesheet"  type="text/css" />
-<link href="${contextPath}/<spring:theme code="stylesheet"/>" media="screen" rel="stylesheet"  type="text/css" />
-<link href="${contextPath}/<spring:theme code="teacherhomepagestylesheet"/>" media="screen" rel="stylesheet" type="text/css" />
-<link href="${contextPath}/<spring:theme code="teacherrunstylesheet"/>" media="screen" rel="stylesheet"  type="text/css" />
+<link href="${contextPath}/<spring:message code="globalstyles"/>" media="screen" rel="stylesheet"  type="text/css" />
+<link href="${contextPath}/<spring:message code="stylesheet"/>" media="screen" rel="stylesheet"  type="text/css" />
+<link href="${contextPath}/<spring:message code="teacherhomepagestylesheet"/>" media="screen" rel="stylesheet" type="text/css" />
+<link href="${contextPath}/<spring:message code="teacherrunstylesheet"/>" media="screen" rel="stylesheet"  type="text/css" />
 <c:if test="${textDirection == 'rtl' }">
-    <link href="${contextPath}/<spring:theme code="rtlstylesheet"/>" rel="stylesheet" type="text/css" >
+    <link href="${contextPath}/<spring:message code="rtlstylesheet"/>" rel="stylesheet" type="text/css" >
 </c:if>
 
-<script type="text/javascript" src="${contextPath}/<spring:theme code="jquerysource"/>"></script>
-<script type="text/javascript" src="${contextPath}/<spring:theme code="generalsource"/>"></script>
+<script type="text/javascript" src="${contextPath}/<spring:message code="jquerysource"/>"></script>
+<script type="text/javascript" src="${contextPath}/<spring:message code="generalsource"/>"></script>
 
 
 <title><spring:message code="teacher.projects.projectinfo.title"/></title>
@@ -46,7 +46,7 @@
 						},
 						404:function() {
 						    // not found, leave alone
-							//$(this).html("<img src='${contextPath}/<spring:theme code="project_thumb"/>' alt='thumb'></img>");
+							//$(this).html("<img src='${contextPath}/<spring:message code="project_thumb"/>' alt='thumb'></img>");
 						}
 					}
 				});
@@ -74,9 +74,9 @@
 <div class="projectSummary">
 	<div class="projectInfoDisplay">
 		<div class="panelHeader">${fn:escapeXml(project.name)} (<spring:message code="id_label" /> ${project.id})
-			<span class="basicPreview"><a href="<c:url value="/previewproject.html"><c:param name="projectId" value="${project.id}"/></c:url>" target="_blank"><img class="icon" alt="preview" src="${contextPath}/<spring:theme code="screen"/>" /><span><spring:message code="preview"/></span></a></span>
+			<span class="basicPreview"><a href="<c:url value="/previewproject.html"><c:param name="projectId" value="${project.id}"/></c:url>" target="_blank"><img class="icon" alt="preview" src="${contextPath}/<spring:message code="screen"/>" /><span><spring:message code="preview"/></span></a></span>
 		</div>
-		<div class="projectThumb" thumbUrl="${projectThumbPath}"><img src='${contextPath}/<spring:theme code="project_thumb"/>' alt='thumb'></div>
+		<div class="projectThumb" thumbUrl="${projectThumbPath}"><img src='${contextPath}/<spring:message code="project_thumb"/>' alt='thumb'></div>
 		<div class="summaryInfo">
 			<div class="basicInfo">
 				<c:if test="${project.metadata.subject != null && project.metadata.subject != ''}">${project.metadata.subject} | </c:if>

@@ -54,6 +54,19 @@ public class HibernateRunDaoTest extends WISEHibernateTest {
   }
 
   @Test
+  public void save_DetachedRun_ShouldUpdateExistingRow() throws Exception {
+    flush();
+    int numRuns = countRowsInTable("runs");
+    sessionFactory.getCurrentSession().clear();
+    run1.setName("Renamed while detached");
+    runDao.save(run1);
+    flush();
+    sessionFactory.getCurrentSession().clear();
+    assertNumRuns(numRuns);
+    assertEquals("Renamed while detached", runDao.getById(run1.getId()).getName());
+  }
+
+  @Test
   public void getById_ExistingRunId_Success() throws Exception {
     runDao.save(run1);
     assertNotNull(runDao.getById(run1.getId()));

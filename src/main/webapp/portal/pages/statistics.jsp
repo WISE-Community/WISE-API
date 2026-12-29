@@ -8,10 +8,10 @@
 <%@ include file="../favicon.jsp"%>
 <title><spring:message code="pages.statistics.title" /></title>
 
-<script src="${contextPath}/<spring:theme code="jquerysource"/>" type="text/javascript"></script>
-<script src="${contextPath}/<spring:theme code="flot.js"/>" type="text/javascript"></script>
+<script src="${contextPath}/<spring:message code="jquerysource"/>" type="text/javascript"></script>
+<script src="${contextPath}/<spring:message code="flot.js"/>" type="text/javascript"></script>
 <c:if test="${textDirection == 'rtl' }">
-    <link href="${contextPath}/<spring:theme code="rtlstylesheet"/>" rel="stylesheet" type="text/css" >
+    <link href="${contextPath}/<spring:message code="rtlstylesheet"/>" rel="stylesheet" type="text/css" >
 </c:if>
 
 <script type="text/javascript">

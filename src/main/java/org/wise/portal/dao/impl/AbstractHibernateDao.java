@@ -29,9 +29,12 @@ import java.util.List;
 import jakarta.annotation.Resource;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
+import jakarta.persistence.PersistenceUnitUtil;
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
 
+import org.hibernate.Hibernate;
+import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.transaction.annotation.Transactional;
 import org.wise.portal.dao.ObjectNotFoundException;
@@ -51,12 +54,37 @@ public abstract class AbstractHibernateDao<T> implements SimpleDao<T> {
 
   @Transactional
   public void delete(T object) {
-    sessionFactory.getCurrentSession().delete(object);
+    sessionFactory.getCurrentSession().remove(object);
   }
 
   @Transactional
   public void save(T object) {
-    sessionFactory.getCurrentSession().saveOrUpdate(object);
+    Session session = sessionFactory.getCurrentSession();
+    if (session.contains(object)) {
+      return;
+    }
+    if (isNew(session, object)) {
+      session.persist(object);
+    } else {
+      session.merge(object);
+    }
+  }
+
+  /**
+   * Some entities (e.g. projects and runs) have their id assigned before they are first saved, so
+   * having an id does not mean that the object is already in the data store.
+   */
+  private boolean isNew(Session session, T object) {
+    PersistenceUnitUtil util = sessionFactory.getPersistenceUnitUtil();
+    Object id = util.getIdentifier(object);
+    if (id == null) {
+      return true;
+    }
+    Class<?> entityClass = Hibernate.getClass(object);
+    if (sessionFactory.getMetamodel().entity(entityClass).hasVersionAttribute()) {
+      return util.getVersion(object) == null;
+    }
+    return session.find(entityClass, id) == null;
   }
 
   @SuppressWarnings("unchecked")

@@ -6,13 +6,13 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.ImportAutoConfiguration;
-import org.springframework.boot.autoconfigure.jackson.JacksonAutoConfiguration;
-import org.springframework.boot.autoconfigure.websocket.servlet.WebSocketMessagingAutoConfiguration;
+import org.springframework.boot.jackson2.autoconfigure.Jackson2AutoConfiguration;
+import org.springframework.boot.websocket.autoconfigure.servlet.WebSocketMessagingAutoConfiguration;
 import org.springframework.messaging.simp.broker.SimpleBrokerMessageHandler;
 import org.springframework.test.context.junit.jupiter.web.SpringJUnitWebConfig;
 
 @SpringJUnitWebConfig(WebSocketConfig.class)
-@ImportAutoConfiguration({ JacksonAutoConfiguration.class, WebSocketMessagingAutoConfiguration.class })
+@ImportAutoConfiguration({ Jackson2AutoConfiguration.class, WebSocketMessagingAutoConfiguration.class })
 public class WebSocketConfigTest {
 
   @Autowired

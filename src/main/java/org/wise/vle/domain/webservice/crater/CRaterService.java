@@ -23,6 +23,8 @@
  */
 package org.wise.vle.domain.webservice.crater;
 
+import java.nio.charset.StandardCharsets;
+
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.MediaType;
 import org.springframework.web.client.RestClient;
@@ -40,6 +42,10 @@ import org.springframework.stereotype.Service;
  */
 @Service
 public class CRaterService {
+
+  // CRater rejects requests that do not declare the charset
+  private static final MediaType JSON_UTF8 = new MediaType(MediaType.APPLICATION_JSON,
+      StandardCharsets.UTF_8);
 
   private final Environment appProperties;
   private final RestClient restClient;
@@ -81,7 +87,7 @@ public class CRaterService {
           request.forBerkeleyEndpoint() ? "berkeley_cRater_password" : "cRater_password");
       return restClient.post().uri(request.getCRaterUrl())
           .headers(headers -> headers.setBasicAuth("extsyscrtr02dev", password))
-          .contentType(MediaType.APPLICATION_JSON_UTF8).body(request.generateBodyData()).retrieve()
+          .contentType(JSON_UTF8).body(request.generateBodyData()).retrieve()
           .onStatus(HttpStatusCode::isError, (req, resp) -> {
             System.err.println("Method failed: " + resp.getStatusCode());
           }).body(String.class);

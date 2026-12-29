@@ -11,18 +11,18 @@
             </script>
             <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
             <meta http-equiv="X-UA-Compatible" content="chrome=1" />
-            <link rel="shortcut icon" href="${contextPath}/<spring:theme code="favicon"/>" />
+            <link rel="shortcut icon" href="${contextPath}/<spring:message code="favicon"/>" />
             <title>WISE Translation Tool</title>
 
-            <link href="${contextPath}/<spring:theme code="globalstyles"/>" media="screen" rel="stylesheet"  type="text/css" />
-            <link href="${contextPath}/<spring:theme code="jquerystylesheet"/>" media="screen" rel="stylesheet" type="text/css" />
-            <link href="${contextPath}/<spring:theme code="teacherhomepagestylesheet" />" media="screen" rel="stylesheet" type="text/css" />
-            <link href="${contextPath}/<spring:theme code="superfishstylesheet"/>" media="screen" rel="stylesheet" type="text/css" >
+            <link href="${contextPath}/<spring:message code="globalstyles"/>" media="screen" rel="stylesheet"  type="text/css" />
+            <link href="${contextPath}/<spring:message code="jquerystylesheet"/>" media="screen" rel="stylesheet" type="text/css" />
+            <link href="${contextPath}/<spring:message code="teacherhomepagestylesheet" />" media="screen" rel="stylesheet" type="text/css" />
+            <link href="${contextPath}/<spring:message code="superfishstylesheet"/>" media="screen" rel="stylesheet" type="text/css" >
 
-            <script type="text/javascript" src="${contextPath}/<spring:theme code="jquerysource"/>"></script>
-            <script type="text/javascript" src="${contextPath}/<spring:theme code="jqueryuisource"/>"></script>
-            <script type="text/javascript" src="${contextPath}/<spring:theme code="superfishsource"/>"></script>
-            <script type="text/javascript" src="${contextPath}/<spring:theme code="jquerymigrate.js"/>"></script>
+            <script type="text/javascript" src="${contextPath}/<spring:message code="jquerysource"/>"></script>
+            <script type="text/javascript" src="${contextPath}/<spring:message code="jqueryuisource"/>"></script>
+            <script type="text/javascript" src="${contextPath}/<spring:message code="superfishsource"/>"></script>
+            <script type="text/javascript" src="${contextPath}/<spring:message code="jquerymigrate.js"/>"></script>
 
             <script type="text/javascript" src="${contextPath}/portal/translate/js/common.js"></script>
             <script type="text/javascript">
@@ -124,18 +124,18 @@
         <head>
             <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
             <meta http-equiv="X-UA-Compatible" content="chrome=1" />
-            <link rel="shortcut icon" href="${contextPath}/<spring:theme code="favicon"/>" />
+            <link rel="shortcut icon" href="${contextPath}/<spring:message code="favicon"/>" />
             <title>WISE Translation Tool</title>
 
-            <link href="${contextPath}/<spring:theme code="globalstyles"/>" media="screen" rel="stylesheet"  type="text/css" />
-            <link href="${contextPath}/<spring:theme code="jquerystylesheet"/>" media="screen" rel="stylesheet" type="text/css" />
-            <link href="${contextPath}/<spring:theme code="teacherhomepagestylesheet" />" media="screen" rel="stylesheet" type="text/css" />
-            <link href="${contextPath}/<spring:theme code="superfishstylesheet"/>" media="screen" rel="stylesheet" type="text/css" >
+            <link href="${contextPath}/<spring:message code="globalstyles"/>" media="screen" rel="stylesheet"  type="text/css" />
+            <link href="${contextPath}/<spring:message code="jquerystylesheet"/>" media="screen" rel="stylesheet" type="text/css" />
+            <link href="${contextPath}/<spring:message code="teacherhomepagestylesheet" />" media="screen" rel="stylesheet" type="text/css" />
+            <link href="${contextPath}/<spring:message code="superfishstylesheet"/>" media="screen" rel="stylesheet" type="text/css" >
 
-            <script type="text/javascript" src="${contextPath}/<spring:theme code="jquerysource"/>"></script>
-            <script type="text/javascript" src="${contextPath}/<spring:theme code="jqueryuisource"/>"></script>
-            <script type="text/javascript" src="${contextPath}/<spring:theme code="superfishsource"/>"></script>
-            <script type="text/javascript" src="${contextPath}/<spring:theme code="jquerymigrate.js"/>"></script>
+            <script type="text/javascript" src="${contextPath}/<spring:message code="jquerysource"/>"></script>
+            <script type="text/javascript" src="${contextPath}/<spring:message code="jqueryuisource"/>"></script>
+            <script type="text/javascript" src="${contextPath}/<spring:message code="superfishsource"/>"></script>
+            <script type="text/javascript" src="${contextPath}/<spring:message code="jquerymigrate.js"/>"></script>
 
             <script type="text/javascript" src="${contextPath}/portal/translate/js/common.js"></script>
             <script type="text/javascript" src="${contextPath}/portal/translate/js/jsonFormat.js"></script>
@@ -202,7 +202,7 @@
                         $(this).append(" ["+ numCompleted + "/" + numTotal + "]");
 
                         // Also show a button to download the translation file
-                        $(this).parent("a").append(" <a href=\"${contextPath}/translate/download/" + projectType + "/" + currentLanguage + "\"><img src=\"${contextPath}/<spring:theme code="download"/>\" alt=\"WISE\" style=\"margin-left:5px; width:18px; height:18px; vertical-align:middle\"></a>");
+                        $(this).parent("a").append(" <a href=\"${contextPath}/translate/download/" + projectType + "/" + currentLanguage + "\"><img src=\"${contextPath}/<spring:message code="download"/>\" alt=\"WISE\" style=\"margin-left:5px; width:18px; height:18px; vertical-align:middle\"></a>");
 
                     });
 
@@ -240,7 +240,7 @@
                         $(this).append(" ["+ numCompleted + "/" + numTotal + "]");
 
                         // Also show a button to download the translation file
-                        $(this).parent("a").append(" <a href=\"${contextPath}/translate/download/" + projectType + "/" + currentLanguage + "\"><img src=\"${contextPath}/<spring:theme code="download"/>\" alt=\"WISE\" style=\"margin-left:5px; width:18px; height:18px; vertical-align:middle\"></a>");
+                        $(this).parent("a").append(" <a href=\"${contextPath}/translate/download/" + projectType + "/" + currentLanguage + "\"><img src=\"${contextPath}/<spring:message code="download"/>\" alt=\"WISE\" style=\"margin-left:5px; width:18px; height:18px; vertical-align:middle\"></a>");
 
                     });
 
@@ -387,10 +387,10 @@
         <html>
         <head>
             <title>WISE Translation Tool</title>
-            <script type="text/javascript" src="${contextPath}/<spring:theme code="jquerysource"/>"></script>
-            <script type="text/javascript" src="${contextPath}/<spring:theme code="jqueryuisource"/>"></script>
-            <script type="text/javascript" src="${contextPath}/<spring:theme code="superfishsource"/>"></script>
-            <script type="text/javascript" src="${contextPath}/<spring:theme code="jquerymigrate.js"/>"></script>
+            <script type="text/javascript" src="${contextPath}/<spring:message code="jquerysource"/>"></script>
+            <script type="text/javascript" src="${contextPath}/<spring:message code="jqueryuisource"/>"></script>
+            <script type="text/javascript" src="${contextPath}/<spring:message code="superfishsource"/>"></script>
+            <script type="text/javascript" src="${contextPath}/<spring:message code="jquerymigrate.js"/>"></script>
 
             <link rel="stylesheet" type="text/css" href="${contextPath}/portal/translate/css/jquery-ui-1.10.0.custom.min.css" />
             <script type="text/javascript" src="${contextPath}/portal/translate/js/common.js"></script>
@@ -415,7 +415,7 @@
                     } else {
                         buildTable(projectType);
                     }
-                    $("#heading").append(" ").append(projectType).append(" <a href=\"${contextPath}/translate/download/" + projectType + "/" + currentLanguage + "\"><img src=\"${contextPath}/<spring:theme code="download"/>\" alt=\"WISE\" style=\"margin-left:5px; width:18px; height:18px; vertical-align:middle\"></a>");
+                    $("#heading").append(" ").append(projectType).append(" <a href=\"${contextPath}/translate/download/" + projectType + "/" + currentLanguage + "\"><img src=\"${contextPath}/<spring:message code="download"/>\" alt=\"WISE\" style=\"margin-left:5px; width:18px; height:18px; vertical-align:middle\"></a>");
                 });
 
             </script>

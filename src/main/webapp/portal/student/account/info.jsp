@@ -7,10 +7,10 @@
 <%@ include file="../../favicon.jsp"%>
 <title><spring:message code="student.studentinfo.studentInfo" /></title>
 
-<link href="${contextPath}/<spring:theme code="globalstyles"/>" media="screen" rel="stylesheet" type="text/css" />
-<link href="${contextPath}/<spring:theme code="stylesheet"/>" media="screen" rel="stylesheet" type="text/css" />
+<link href="${contextPath}/<spring:message code="globalstyles"/>" media="screen" rel="stylesheet" type="text/css" />
+<link href="${contextPath}/<spring:message code="stylesheet"/>" media="screen" rel="stylesheet" type="text/css" />
 <c:if test="${textDirection == 'rtl' }">
-	<link href="${contextPath}/<spring:theme code="rtlstylesheet"/>" rel="stylesheet" type="text/css" >
+	<link href="${contextPath}/<spring:message code="rtlstylesheet"/>" rel="stylesheet" type="text/css" >
 </c:if>
 
 </head>

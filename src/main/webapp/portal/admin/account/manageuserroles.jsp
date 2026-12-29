@@ -4,11 +4,11 @@
 <html x-dir="${textDirection}"> <%-- The page always ltr --%>
 <head>
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
-<script type="text/javascript" src="${contextPath}/<spring:theme code="jquerysource"/>"></script>
+<script type="text/javascript" src="${contextPath}/<spring:message code="jquerysource"/>"></script>
 
 <%@ include file="../../favicon.jsp"%>
 
-<script src="${contextPath}/<spring:theme code="generalsource" />" type="text/javascript"></script>
+<script src="${contextPath}/<spring:message code="generalsource" />" type="text/javascript"></script>
 
 
 <title><spring:message code="wiseAdmin" /></title>

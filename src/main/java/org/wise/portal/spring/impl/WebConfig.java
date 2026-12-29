@@ -40,13 +40,10 @@ import org.springframework.context.support.ReloadableResourceBundleMessageSource
 import org.springframework.core.Ordered;
 import org.springframework.http.converter.HttpMessageConverter;
 import org.springframework.http.converter.json.MappingJackson2HttpMessageConverter;
-import org.springframework.ui.context.ThemeSource;
-import org.springframework.ui.context.support.ResourceBundleThemeSource;
 import org.springframework.web.context.request.RequestContextListener;
 import org.springframework.web.context.support.ServletContextAttributeExporter;
 import org.springframework.web.servlet.LocaleResolver;
 import org.springframework.web.servlet.RequestToViewNameTranslator;
-import org.springframework.web.servlet.ThemeResolver;
 import org.springframework.web.servlet.ViewResolver;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
@@ -57,7 +54,6 @@ import org.springframework.web.servlet.handler.SimpleUrlHandlerMapping;
 import org.springframework.web.servlet.i18n.LocaleChangeInterceptor;
 import org.springframework.web.servlet.i18n.SessionLocaleResolver;
 import org.springframework.web.servlet.mvc.UrlFilenameViewController;
-import org.springframework.web.servlet.theme.FixedThemeResolver;
 import org.springframework.web.servlet.view.DefaultRequestToViewNameTranslator;
 import org.springframework.web.servlet.view.JstlView;
 import org.springframework.web.servlet.view.UrlBasedViewResolver;
@@ -159,20 +155,6 @@ public class WebConfig implements WebMvcConfigurer {
   }
 
   @Bean
-  public ThemeResolver themeResolver() {
-    FixedThemeResolver resolver = new FixedThemeResolver();
-    resolver.setDefaultThemeName("default");
-    return resolver;
-  }
-
-  @Bean
-  public ThemeSource themeSource() {
-    ResourceBundleThemeSource source = new ResourceBundleThemeSource();
-    source.setBasenamePrefix("themes/");
-    return source;
-  }
-
-  @Bean
   public RequestToViewNameTranslator viewNameTranslator() {
     return new DefaultRequestToViewNameTranslator();
   }
@@ -185,7 +167,7 @@ public class WebConfig implements WebMvcConfigurer {
   @Bean
   public ReloadableResourceBundleMessageSource messageSource() {
     ReloadableResourceBundleMessageSource messageBundle = new ReloadableResourceBundleMessageSource();
-    messageBundle.setBasename("classpath:i18n/i18n");
+    messageBundle.setBasenames("classpath:i18n/i18n", "classpath:themes/default");
     messageBundle.setDefaultEncoding("UTF-8");
     messageBundle.setFallbackToSystemLocale(false);
     return messageBundle;
