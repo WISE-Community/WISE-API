@@ -159,7 +159,7 @@ public class HibernateUserDao extends AbstractHibernateDao<User> implements User
 
   public User retrieveTeacherByUsername(String username) {
     List<User> resultList = retrieveTeachersByFieldValue("username", username);
-    return resultList.isEmpty() ? null : resultList.get(0);
+    return resultList.isEmpty() ? null : resultList.getFirst();
   }
 
   public List<User> retrieveTeachersByDisplayName(String displayName) {
@@ -263,7 +263,7 @@ public class HibernateUserDao extends AbstractHibernateDao<User> implements User
 
   public User retrieveStudentByUsername(String username) {
     List<User> resultList = retrieveStudentsByFieldValue("username", username);
-    return resultList.isEmpty() ? null : resultList.get(0);
+    return resultList.isEmpty() ? null : resultList.getFirst();
   }
 
   @SuppressWarnings("unchecked")

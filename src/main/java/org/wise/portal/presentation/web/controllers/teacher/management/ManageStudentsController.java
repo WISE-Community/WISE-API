@@ -123,7 +123,7 @@ public class ManageStudentsController {
     User owner = run.getOwner();
     List<Workgroup> teacherWorkgroups = workgroupService.getWorkgroupListByRunAndUser(run, owner);
     // there should only be one workgroup for the owner
-    Workgroup teacherWorkgroup = teacherWorkgroups.get(0);
+    Workgroup teacherWorkgroup = teacherWorkgroups.getFirst();
     String teacherUsername = teacherWorkgroup.generateWorkgroupName();
 
     // get the meta data for the project
@@ -198,7 +198,7 @@ public class ManageStudentsController {
         List<Workgroup> workgroupListByRunAndUser = workgroupService.getWorkgroupListByRunAndUser(run, user);
         Long workgroupId = null;
         if (workgroupListByRunAndUser.size() > 0) {
-          Workgroup workgroup = workgroupListByRunAndUser.get(0);
+          Workgroup workgroup = workgroupListByRunAndUser.getFirst();
           workgroupId = workgroup.getId();
         }
         Long wiseId = user.getId();

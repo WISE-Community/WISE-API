@@ -380,7 +380,7 @@ public class InformationController {
           runOwner);
 
       // get the workgroup since the owner should only have one workgroup in the run
-      Workgroup runOwnerWorkgroup = workgroupsForRunOwner.get(0);
+      Workgroup runOwnerWorkgroup = workgroupsForRunOwner.getFirst();
 
       teacherUserInfo.put("workgroupId", runOwnerWorkgroup.getId());
       teacherUserInfo.put("username", runOwner.getUserDetails().getUsername());
@@ -817,7 +817,7 @@ public class InformationController {
       List<Workgroup> workgroupListByRunAndUser = workgroupService.getWorkgroupListByRunAndUser(run,
           user);
       if (workgroupListByRunAndUser.size() > 0) {
-        workgroup = workgroupListByRunAndUser.get(0);
+        workgroup = workgroupListByRunAndUser.getFirst();
       }
     }
     return workgroup;

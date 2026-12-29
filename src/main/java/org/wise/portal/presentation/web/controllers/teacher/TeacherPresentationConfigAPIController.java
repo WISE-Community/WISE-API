@@ -145,7 +145,7 @@ public class TeacherPresentationConfigAPIController {
 
   private Workgroup getTeacherWorkgroup(Run run, User user) {
     List<Workgroup> workgroups = workgroupService.getWorkgroupListByRunAndUser(run, user);
-    return workgroups.isEmpty() ? null : workgroups.get(0);
+    return workgroups.isEmpty() ? null : workgroups.getFirst();
   }
 
   private ConfigResponse toResponse(TeacherPresentationConfig config) {

@@ -367,7 +367,7 @@ public class VLEServiceImpl implements VLEService {
           null);
       if (events != null && events.size() > 0) {
         // TODO: maybe we want a getEventById method here?
-        event = events.get(0);
+        event = events.getFirst();
       } else {
         return null;
       }
@@ -566,7 +566,7 @@ public class VLEServiceImpl implements VLEService {
           null, null, null);
       if (annotations != null && annotations.size() > 0) {
         // TODO: maybe we want a getEventById method here?
-        annotation = annotations.get(0);
+        annotation = annotations.getFirst();
       } else {
         return null;
       }

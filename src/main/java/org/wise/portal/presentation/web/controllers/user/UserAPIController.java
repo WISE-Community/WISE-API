@@ -289,7 +289,7 @@ public class UserAPIController {
     map.put("periodName", run.getPeriodOfStudent(user).getName());
     List<Workgroup> workgroups = workgroupService.getWorkgroupListByRunAndUser(run, user);
     if (workgroups.size() > 0) {
-      Workgroup workgroup = workgroups.get(0);
+      Workgroup workgroup = workgroups.getFirst();
       List<HashMap<String, Object>> workgroupMembers = new ArrayList<HashMap<String, Object>>();
       StringBuilder workgroupNames = new StringBuilder();
       for (User member : workgroup.getMembers()) {

@@ -71,7 +71,7 @@ public class HibernateRunDao extends AbstractHibernateDao<Run> implements RunDao
     if (runResult.size() == 0) {
       throw new ObjectNotFoundException(runcode, this.getDataObjectClass());
     } else {
-      return runResult.get(0);
+      return runResult.getFirst();
     }
   }
 

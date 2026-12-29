@@ -44,6 +44,6 @@ public class HibernateTeacherReflectionDao extends AbstractHibernateDao<TeacherR
         cb.equal(root.get("nodeId"), nodeId), cb.equal(root.get("componentId"), componentId),
         cb.equal(root.get("questionId"), questionId));
     List<TeacherReflection> results = entityManager.createQuery(cq).getResultList();
-    return results.isEmpty() ? null : results.get(0);
+    return results.isEmpty() ? null : results.getFirst();
   }
 }

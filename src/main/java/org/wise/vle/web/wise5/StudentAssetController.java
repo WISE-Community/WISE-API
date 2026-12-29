@@ -200,7 +200,7 @@ public class StudentAssetController {
     }
     List<Workgroup> workgroupListByRunAndUser = workgroupService.getWorkgroupListByRunAndUser(run,
         user);
-    Workgroup workgroup = workgroupListByRunAndUser.get(0);
+    Workgroup workgroup = workgroupListByRunAndUser.getFirst();
     Long workgroupId = workgroup.getId();
     String dirName = run.getId() + "/" + workgroupId + "/unreferenced"; // looks like
                                                                         // /studentuploads/[runId]/[workgroupId]/unreferenced

@@ -109,7 +109,7 @@ public class AclServiceImpl<T extends Persistable> implements AclService<T> {
       List<AccessControlEntry> aces = acl.getEntries();
       for (int i = 0; i < aces.size(); i++) {
         AccessControlEntry ace = aces.get(i);
-        if (ace.getPermission().equals(permission) && ace.getSid().equals(sid.get(0))) {
+        if (ace.getPermission().equals(permission) && ace.getSid().equals(sid.getFirst())) {
           acl.deleteAce(i);
         }
       }
@@ -140,7 +140,7 @@ public class AclServiceImpl<T extends Persistable> implements AclService<T> {
       }
       List<AccessControlEntry> aces = acl.getEntries();
       for (AccessControlEntry ace : aces) {
-        if (ace.getSid().equals(sid.get(0))) {
+        if (ace.getSid().equals(sid.getFirst())) {
           permissions.add(ace.getPermission());
         }
       }

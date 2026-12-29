@@ -434,7 +434,7 @@ public class AuthorAPIController {
     }
     List<Run> projectRuns = runService.getProjectRuns((Long) project.getId());
     if (projectRuns.size() > 0) {
-      Run projectRun = projectRuns.get(0);
+      Run projectRun = projectRuns.getFirst();
       config.put("canGradeStudentWork", runService.isAllowedToGradeStudentWork(projectRun, user));
       config.put("runId", projectRun.getId());
       config.put("runCode", projectRun.getRuncode());

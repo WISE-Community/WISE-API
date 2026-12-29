@@ -65,7 +65,7 @@ public class HibernateTagDao extends AbstractHibernateDao<Tag> implements TagDao
     if (tags.size() == 0) {
       return null;
     } else {
-      return tags.get(0);
+      return tags.getFirst();
     }
   }
 
