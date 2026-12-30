@@ -34,6 +34,8 @@ import jakarta.persistence.Transient;
 
 import lombok.Getter;
 import lombok.Setter;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 import org.wise.portal.domain.authentication.MutableUserDetails;
 import org.wise.portal.domain.authentication.Schoollevel;
 
@@ -134,6 +136,7 @@ public class TeacherUserDetails extends PersistentUserDetails implements Mutable
   private String schoolname;
 
   @Column(name = TeacherUserDetails.COLUMN_NAME_CURRICULUMSUBJECTS)
+  @JdbcTypeCode(SqlTypes.VARBINARY) // Hibernate 7 maps arrays to JSON on MySQL; column is a tinyblob
   @Getter
   @Setter
   private String[] curriculumsubjects;
