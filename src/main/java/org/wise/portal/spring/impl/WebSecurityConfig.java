@@ -23,22 +23,15 @@
  */
 package org.wise.portal.spring.impl;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSessionListener;
 
-import org.springframework.boot.autoconfigure.security.SecurityProperties;
+import org.springframework.boot.security.autoconfigure.web.servlet.SecurityFilterProperties;
 import org.springframework.boot.web.servlet.ServletListenerRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.annotation.Order;
-import org.springframework.orm.hibernate5.support.OpenSessionInViewFilter;
-import org.springframework.security.access.AccessDecisionVoter;
-import org.springframework.security.access.event.LoggerListener;
-import org.springframework.security.access.vote.ConsensusBased;
-import org.springframework.security.access.vote.RoleVoter;
+import org.springframework.orm.jpa.support.OpenEntityManagerInViewFilter;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -70,7 +63,7 @@ import org.wise.portal.service.authentication.UserDetailsService;
 
 @Configuration
 @EnableWebSecurity
-@Order(SecurityProperties.BASIC_AUTH_ORDER - 10)
+@Order(SecurityFilterProperties.BASIC_AUTH_ORDER - 10)
 public class WebSecurityConfig {
 
   private final UserDetailsService userDetailsService;
@@ -201,8 +194,8 @@ public class WebSecurityConfig {
   }
 
   @Bean
-  public OpenSessionInViewFilter openSessionInViewFilter() {
-    return new OpenSessionInViewFilter();
+  public OpenEntityManagerInViewFilter openSessionInViewFilter() {
+    return new OpenEntityManagerInViewFilter();
   }
 
   @Bean
@@ -216,11 +209,6 @@ public class WebSecurityConfig {
   }
 
   @Bean
-  public LoggerListener loggerListener() {
-    return new LoggerListener();
-  }
-
-  @Bean
   public LoginUrlAuthenticationEntryPoint authenticationEntryPoint() {
     return new LoginUrlAuthenticationEntryPoint("/login");
   }
@@ -228,11 +216,6 @@ public class WebSecurityConfig {
   @Bean
   public ExceptionTranslationFilter exceptionTranslationFilter() {
     return new ExceptionTranslationFilter(authenticationEntryPoint());
-  }
-
-  @Bean
-  public RoleVoter roleVoter() {
-    return new RoleVoter();
   }
 
   @Bean
@@ -268,15 +251,6 @@ public class WebSecurityConfig {
   @Bean
   public AuthenticationFailureHandler microsoftAuthFailureHandler() {
     return new MicrosoftAuthenticationFailureHandler();
-  }
-
-  @Bean
-  public ConsensusBased urlAccessDecisionManager() {
-    List<AccessDecisionVoter<? extends Object>> decisionVoters = new ArrayList<>();
-    decisionVoters.add(roleVoter());
-    ConsensusBased manager = new ConsensusBased(decisionVoters);
-    manager.setAllowIfAllAbstainDecisions(false);
-    return manager;
   }
 
   @Bean

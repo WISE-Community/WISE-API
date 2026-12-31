@@ -4,8 +4,8 @@
 <html x-dir="${textDirection}"> <%-- The page always ltr --%>
 <head>
     <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-    <script type="text/javascript" src="${contextPath}/<spring:theme code="jquerysource" />"></script>
-    <link rel="shortcut icon" href="${contextPath}/<spring:theme code="favicon"/>" />
+    <script type="text/javascript" src="${contextPath}/<spring:message code="jquerysource" />"></script>
+    <link rel="shortcut icon" href="${contextPath}/<spring:message code="favicon"/>" />
 
     <script type="text/javascript">
         function saveToServer(attributeName, attributeValue) {

@@ -15,7 +15,7 @@ public class SocketSecurityConfig {
   @Bean
   AuthorizationManager<Message<?>> authorizationManager(
       MessageMatcherDelegatingAuthorizationManager.Builder messages) {
-    messages.simpDestMatchers("/app/**", "/app/**/**").authenticated().anyMessage().authenticated();
+    messages.simpDestMatchers("/app/**").authenticated().anyMessage().authenticated();
     return messages.build();
   }
 

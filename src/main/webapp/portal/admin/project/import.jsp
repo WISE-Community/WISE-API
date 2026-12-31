@@ -4,15 +4,15 @@
 <html x-dir="${textDirection}"> <%-- The page always ltr --%>
 <head>
 	<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
-	<link rel="shortcut icon" href="${contextPath}/<spring:theme code="favicon"/>" />
+	<link rel="shortcut icon" href="${contextPath}/<spring:message code="favicon"/>" />
 	<title>Import Project</title>
 
-	<link href="${contextPath}/<spring:theme code="globalstyles"/>" media="screen" rel="stylesheet"  type="text/css" />
-	<link href="${contextPath}/<spring:theme code="jquerystylesheet"/>" media="screen" rel="stylesheet" type="text/css" >
-	<link href="${contextPath}/<spring:theme code="superfishstylesheet"/>" rel="stylesheet" type="text/css" >
+	<link href="${contextPath}/<spring:message code="globalstyles"/>" media="screen" rel="stylesheet"  type="text/css" />
+	<link href="${contextPath}/<spring:message code="jquerystylesheet"/>" media="screen" rel="stylesheet" type="text/css" >
+	<link href="${contextPath}/<spring:message code="superfishstylesheet"/>" rel="stylesheet" type="text/css" >
 
-	<script src="${contextPath}/<spring:theme code="jquerysource"/>" type="text/javascript"></script>
-	<script src="${contextPath}/<spring:theme code="superfishsource"/>" type="text/javascript"></script>
+	<script src="${contextPath}/<spring:message code="jquerysource"/>" type="text/javascript"></script>
+	<script src="${contextPath}/<spring:message code="superfishsource"/>" type="text/javascript"></script>
 
 	<script type="text/javascript">
 		function validateForm() {

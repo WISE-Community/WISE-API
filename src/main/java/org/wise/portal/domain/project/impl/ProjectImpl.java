@@ -36,7 +36,6 @@ import jakarta.persistence.*;
 
 import lombok.Getter;
 import lombok.Setter;
-import org.hibernate.annotations.Cascade;
 import org.json.JSONException;
 import org.json.JSONObject;
 import org.wise.portal.domain.authentication.MutableUserDetails;
@@ -129,8 +128,8 @@ public class ProjectImpl implements Project {
   @Setter
   protected String name;
 
-  @OneToOne(targetEntity = ProjectMetadataImpl.class, fetch = FetchType.LAZY)
-  @Cascade({ org.hibernate.annotations.CascadeType.SAVE_UPDATE })
+  @OneToOne(targetEntity = ProjectMetadataImpl.class, fetch = FetchType.LAZY,
+      cascade = { CascadeType.PERSIST, CascadeType.MERGE })
   @JoinColumn(name = "metadata_fk", nullable = true, unique = true)
   protected ProjectMetadata metadataObj = null;
 

@@ -4,19 +4,19 @@
 <html dir="${textDirection}">
 <head>
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
-<link rel="shortcut icon" href="${contextPath}/<spring:theme code="favicon"/>" />
+<link rel="shortcut icon" href="${contextPath}/<spring:message code="favicon"/>" />
 <title><spring:message code="wiseAdmin" /></title>
 
-<link href="${contextPath}/<spring:theme code="globalstyles"/>" media="screen" rel="stylesheet"  type="text/css" />
-<link href="${contextPath}/<spring:theme code="stylesheet"/>" media="screen" rel="stylesheet" type="text/css" />
-<link href="${contextPath}/<spring:theme code="superfishstylesheet"/>" rel="stylesheet" type="text/css" >
+<link href="${contextPath}/<spring:message code="globalstyles"/>" media="screen" rel="stylesheet"  type="text/css" />
+<link href="${contextPath}/<spring:message code="stylesheet"/>" media="screen" rel="stylesheet" type="text/css" />
+<link href="${contextPath}/<spring:message code="superfishstylesheet"/>" rel="stylesheet" type="text/css" >
 <c:if test="${textDirection == 'rtl' }">
-		<link href="${contextPath}/<spring:theme code="rtlstylesheet"/>" rel="stylesheet" type="text/css" >
+		<link href="${contextPath}/<spring:message code="rtlstylesheet"/>" rel="stylesheet" type="text/css" >
 </c:if>
 
-<script src="${contextPath}/<spring:theme code="jquerysource"/>" type="text/javascript"></script>
-<script src="${contextPath}/<spring:theme code="superfishsource"/>" type="text/javascript"></script>
-<script src="${contextPath}/<spring:theme code="generalsource" />" type="text/javascript"></script>
+<script src="${contextPath}/<spring:message code="jquerysource"/>" type="text/javascript"></script>
+<script src="${contextPath}/<spring:message code="superfishsource"/>" type="text/javascript"></script>
+<script src="${contextPath}/<spring:message code="generalsource" />" type="text/javascript"></script>
 
 <style>
 th {

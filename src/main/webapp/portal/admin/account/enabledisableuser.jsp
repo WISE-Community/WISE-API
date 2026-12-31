@@ -4,15 +4,15 @@
 <html dir="${textDirection}">
 <head>
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
-<script type="text/javascript" src="${contextPath}/<spring:theme code="jquerysource"/>"></script>
+<script type="text/javascript" src="${contextPath}/<spring:message code="jquerysource"/>"></script>
 
-<link href="${contextPath}/<spring:theme code="globalstyles"/>" media="screen" rel="stylesheet" type="text/css" />
-<link href="${contextPath}/<spring:theme code="stylesheet"/>" media="screen" rel="stylesheet" type="text/css" />
-<link href="${contextPath}/<spring:theme code="teacherprojectstylesheet" />" media="screen" rel="stylesheet" type="text/css" />
-<link href="${contextPath}/<spring:theme code="teacherhomepagestylesheet" />" media="screen" rel="stylesheet" type="text/css" />
+<link href="${contextPath}/<spring:message code="globalstyles"/>" media="screen" rel="stylesheet" type="text/css" />
+<link href="${contextPath}/<spring:message code="stylesheet"/>" media="screen" rel="stylesheet" type="text/css" />
+<link href="${contextPath}/<spring:message code="teacherprojectstylesheet" />" media="screen" rel="stylesheet" type="text/css" />
+<link href="${contextPath}/<spring:message code="teacherhomepagestylesheet" />" media="screen" rel="stylesheet" type="text/css" />
 <%@ include file="../../favicon.jsp"%>
 
-<script src="${contextPath}/<spring:theme code="generalsource" />" type="text/javascript"></script>
+<script src="${contextPath}/<spring:message code="generalsource" />" type="text/javascript"></script>
 
 
 <title><spring:message code="wiseAdmin" /></title>

@@ -52,11 +52,11 @@ mkdir $CATALINA_HOME
 echo "Making tomcat the owner of the tomcat directory"
 chown tomcat:tomcat $CATALINA_HOME
 
-echo "Downloading Tomcat 10"
-wget -P /tmp https://archive.apache.org/dist/tomcat/tomcat-10/v10.1.62/bin/apache-tomcat-10.1.62.tar.gz
+echo "Downloading Tomcat 11"
+wget -P /tmp https://archive.apache.org/dist/tomcat/tomcat-11/v11.0.30/bin/apache-tomcat-11.0.30.tar.gz
 
-echo "Unpackaging Tomcat 10 to $CATALINA_HOME"
-tar xzvf /tmp/apache-tomcat-10.1.62.tar.gz -C $CATALINA_HOME --strip-components=1
+echo "Unpackaging Tomcat 11 to $CATALINA_HOME"
+tar xzvf /tmp/apache-tomcat-11.0.30.tar.gz -C $CATALINA_HOME --strip-components=1
 
 echo "Giving tomcat user ownership of tomcat directory contents"
 chown -R tomcat:tomcat $CATALINA_HOME

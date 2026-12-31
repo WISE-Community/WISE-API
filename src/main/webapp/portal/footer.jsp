@@ -23,17 +23,17 @@
 	 		<div>
 	 			<div id="footerLogos">
 					<a href="http://www.nsf.gov" title="<spring:message code="footer.link_nsf" />" target="_blank">
-						<img src="${contextPath}/<spring:theme code="nsf_logo"/>" alt="<spring:message code="footer.link_nsf" />" />
+						<img src="${contextPath}/<spring:message code="nsf_logo"/>" alt="<spring:message code="footer.link_nsf" />" />
 					</a>
 					<a href="http://berkeley.edu" title="<spring:message code="footer.link_ucb" />" target="_blank">
-						<img src="${contextPath}/<spring:theme code="ucb_logo"/>" alt="<spring:message code="footer.link_ucb" />" />
+						<img src="${contextPath}/<spring:message code="ucb_logo"/>" alt="<spring:message code="footer.link_ucb" />" />
 					</a>
 					<a href="http://concord.org" title="<spring:message code="footer.link_concord" />" target="_blank">
-						<img src="${contextPath}/<spring:theme code="concord_logo"/>" alt="<spring:message code="footer.link_concord" />" />
+						<img src="${contextPath}/<spring:message code="concord_logo"/>" alt="<spring:message code="footer.link_concord" />" />
 					</a>
-					<img src="${contextPath}/<spring:theme code="sail_logo"/>" alt="<spring:message code="footer.link_sail" />" />
+					<img src="${contextPath}/<spring:message code="sail_logo"/>" alt="<spring:message code="footer.link_sail" />" />
 					<a href="http://www.telscenter.org/" title="<spring:message code="footer.link_tels" />" target="_blank">
-						<img src="${contextPath}/<spring:theme code="tels_logo_small"/>" alt="<spring:message code="footer.link_tels" />" />
+						<img src="${contextPath}/<spring:message code="tels_logo_small"/>" alt="<spring:message code="footer.link_tels" />" />
 					</a>
 				</div>
 				<div id="footerText">

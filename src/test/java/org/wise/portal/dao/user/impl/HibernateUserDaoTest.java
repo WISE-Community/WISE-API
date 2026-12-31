@@ -23,6 +23,7 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 
+import org.apache.commons.lang3.SerializationUtils;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,7 +31,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.wise.portal.domain.authentication.Gender;
 import org.wise.portal.domain.authentication.Schoollevel;
-import org.wise.portal.domain.authentication.impl.StudentUserDetails;
+import org.wise.portal.domain.authentication.impl.TeacherUserDetails;
 import org.wise.portal.domain.user.User;
 import org.wise.portal.junit.AbstractTransactionalDbTests;
 
@@ -55,6 +56,34 @@ public class HibernateUserDaoTest extends AbstractTransactionalDbTests {
         Schoollevel.HIGH_SCHOOL, "abcdefghij");
     student1 = createStudentUser("Spongebob", "Squarepants", "SpongebobS", "burger", Gender.MALE);
     student2 = createStudentUser("Patrick", "Star", "PatrickS", "rock", Gender.MALE);
+  }
+
+  @Test
+  public void save_DetachedUser_ShouldUpdateUserAndDetails() throws Exception {
+    flush();
+    int numUsers = countRowsInTable("users");
+    sessionFactory.getCurrentSession().clear();
+    teacher1.getUserDetails().setEmailAddress("detached@bikinibottom.com");
+    userDao.save(teacher1);
+    flush();
+    sessionFactory.getCurrentSession().clear();
+    assertEquals(numUsers, countRowsInTable("users"));
+    assertEquals("detached@bikinibottom.com",
+        userDao.getById(teacher1.getId()).getUserDetails().getEmailAddress());
+  }
+
+  @Test
+  public void getById_TeacherWithSerializedCurriculumSubjects_ShouldReadSubjects()
+      throws Exception {
+    flush();
+    String[] subjects = { "Biology", "Physics" };
+    Long detailsId = ((TeacherUserDetails) teacher1.getUserDetails()).getId();
+    jdbcTemplate.update("update teacher_user_details set curriculumsubjects = ? where id = ?",
+        SerializationUtils.serialize(subjects), detailsId);
+    sessionFactory.getCurrentSession().clear();
+    TeacherUserDetails details = (TeacherUserDetails) userDao.getById(teacher1.getId())
+        .getUserDetails();
+    assertArrayEquals(subjects, details.getCurriculumsubjects());
   }
 
   @Test
@@ -342,10 +371,10 @@ public class HibernateUserDaoTest extends AbstractTransactionalDbTests {
     List<User> users = userDao.retrieveStudentsByName("Spongebob", "Squarepants");
 
     assertEquals(2, users.size());
-    assertTrue(users.stream().anyMatch(user ->
-        "SpongebobS".equals(user.getUserDetails().getUsername())));
-    assertTrue(users.stream().anyMatch(user ->
-        "SpongebobS2".equals(user.getUserDetails().getUsername())));
+    assertTrue(
+        users.stream().anyMatch(user -> "SpongebobS".equals(user.getUserDetails().getUsername())));
+    assertTrue(
+        users.stream().anyMatch(user -> "SpongebobS2".equals(user.getUserDetails().getUsername())));
   }
 
   @Test

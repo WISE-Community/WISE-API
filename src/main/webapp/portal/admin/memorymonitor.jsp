@@ -5,7 +5,7 @@
 
 <html x-dir="${textDirection}"> <%-- The page always ltr --%>
 <head>
-<link rel="shortcut icon" href="${contextPath}/<spring:theme code="favicon"/>" />
+<link rel="shortcut icon" href="${contextPath}/<spring:message code="favicon"/>" />
 <title>WISE Memory Monitor</title>
 </head>
 <body>

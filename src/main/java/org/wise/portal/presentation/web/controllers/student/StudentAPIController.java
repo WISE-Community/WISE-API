@@ -41,7 +41,7 @@ import org.hibernate.StaleObjectStateException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
-import org.springframework.orm.hibernate5.HibernateOptimisticLockingFailureException;
+import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.security.access.annotation.Secured;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -251,7 +251,7 @@ public class StudentAPIController extends UserAPIController {
       } catch (RunHasEndedException e) {
         ErrorResponse response = new ErrorResponse("runHasEnded");
         return response.toMap();
-      } catch (HibernateOptimisticLockingFailureException holfe) {
+      } catch (ObjectOptimisticLockingFailureException holfe) {
         /*
          * Multiple students tried to create an account at the same time, resulting in this
          * exception. We will try saving again.
