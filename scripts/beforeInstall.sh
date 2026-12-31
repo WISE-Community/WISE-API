@@ -23,6 +23,9 @@ apt-get upgrade -y
 echo "Setting server timezone to Los Angeles"
 timedatectl set-timezone America/Los_Angeles
 
+echo "Installing zip and unzip"
+apt-get install zip unzip -y
+
 echo "Installing AWS CLI"
 apt-get install awscli -y
 
@@ -138,7 +141,7 @@ cp $BUILD_FILES/api/backup-nginx-logs /etc/cron.daily
 chmod +x /etc/cron.daily/backup-nginx-logs
 
 echo "Installing mysql client"
-apt-get install mysql-client-core-8.0 -y
+apt-get install mysql-client-core -y
 
 echo "Installing redis client"
 apt-get install redis-tools -y
